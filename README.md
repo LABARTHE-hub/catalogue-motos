@@ -1,3 +1,6 @@
+PROJET RéALISé EN BINÔME AVEC RAHARISON ANDHY
+---------------------------------------------------------------------------------------------------------------------------
+
 server.js va servir de serveur API avec les routes CRUD
 package.json va lister les dépendances de l'API
 moto.json va contenir notre liste de motos
@@ -34,17 +37,6 @@ NE PAS OUBLIER D'IMPORTER LES MOTOS AVEC : docker-compose exec backend-api npm r
 L'ajout du service cassandra-init a pu régler le problème du backend en utilisant la même image que Cassandra, en montant le fichier schema.cql dans le conteneur, exécute le script schema.cql automatiquement, et s'assure d'être exécuté après que Cassandra soit healthy
 
 L'ajout du service backend-import a pu régler le problème d'importation des données au lancement. Il va utiliser le dockerfile du backend, attendre que backend-api soit bien démarré, exécute la commande npm run import-data
-
-------------------------------------------------------------------------------------------
-Base de données orientées graph : Neo4j
---> interface web : http://localhost:7474
--user : neo4j
--password : neo4jpassword
-
-Le port 7687 permet de connecter en bolt le fichier server.js à neo4j
-Quand server.js se connecte à bolt://neo4j-db:7687, il utilise le driver neo4j pour ouvrir une connexion Bolt sur le port 7687 et recevoir des données
-
-------------------------------------------------------------------------------------------
 
 COMMANDES DE LANCEMENT:
 Si déjà créé et on veut supprimer : docker-compose down -v
