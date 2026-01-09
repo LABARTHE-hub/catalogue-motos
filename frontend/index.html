@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Motos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Catalogue de Motos 🏍️</h1>
+        <p>Données issues de la base Cassandra</p>
+        <a id="addMoto" href="addMoto.html"> + </a>
+    </header>
+    
+    <main>
+        <section class="controls-container">
+            
+            <form id="filter-form" class="filter-form">
+                <h3>🔍 Filtrer par</h3>
+                
+                <div class="form-group">
+                    <label for="marque">Marque :</label>
+                    <input type="text" id="marque" name="marque" placeholder="Ex: Yamaha">
+                </div>
+                <div class="form-group hidden" id="nom-group">
+                    <label for="nom">Nom (Modèle) :</label>
+                    <select id="nom" name="nom">
+                        <option value="">Tous</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label>Année :</label>
+                    <div class="range-group">
+                        <input type="number" id="annee_min" name="annee_min" placeholder="Min (ex: 2015)">
+                        <span class="range-separator">à</span>
+                        <input type="number" id="annee_max" name="annee_max" placeholder="Max (ex: 2024)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bridable_a2">Bridable A2 :</label>
+                    <select id="bridable_a2" name="bridable_a2">
+                        <option value="">Tous</option>
+                        <option value="true">Oui</option>
+                        <option value="false">Non</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="moteur">Moteur :</label>
+                    <select id="moteur" name="moteur">
+                        <option value="">Tous</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="type">Catégorie (Type) :</label>
+                    <select id="type" name="type">
+                        <option value="">Toutes</option>
+                        </select>
+                </div>
+                <div class="form-group hidden" id="moteurt_type_group">
+                    <label for="moteurt_type">Type Moteur :</label>
+                    <select id="moteurt_type" name="moteurt_type">
+                        <option value="">Tous</option>
+                        <option value="4t">4T</option>
+                        <option value="2t">2T</option>
+                    </select>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit">Appliquer</button>
+                    <button type="reset">Réinitialiser</button>
+                </div>
+            </form>
+
+        <div class="sort-container">
+            <h3>📊 Trier par</h3>
+            <select id="sort-select">
+                <option value="default">Par défaut</option>
+                <option value="prix_asc">Prix (Croissant)</option>
+                <option value="prix_desc">Prix (Décroissant)</option>
+                <option value="annee_asc">Année (Croissant)</option>
+                <option value="annee_desc">Année (Décroissant)</option>
+                <option value="vitesse_max_asc">Vitesse Max (Croissant)</option>
+                <option value="vitesse_max_desc">Vitesse Max (Décroissant)</option>
+                <option value="temps_0_100_asc">0-100km/h (Croissant)</option>
+                <option value="temps_0_100_desc">0-100km/h (Décroissant)</option>
+                <option value="conso_carburant_asc">Consommation (Croissant)</option>
+                <option value="conso_carburant_desc">Consommation (Décroissant)</option>
+                <option value="capacite_reservoir_asc">Réservoir (Croissant)</option>
+                <option value="capacite_reservoir_desc">Réservoir (Décroissant)</option>
+            </select>
+        </div>
+        </section>
+        <section id="motos-list-container">
+            <h2>Nos Motos</h2>
+            <div id="motos-list">
+                </div>
+        </section>
+        </main>
+
+    <script src="script.js"></script>
+    <script src="deleteMoto.js"></script>
+</body>
+</html>
